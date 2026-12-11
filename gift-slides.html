@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift shop sales story</title>
+<meta name="claude:search" content="An interactive slide presentation about one year of online sales at a UK gift retailer, built as a business analysis portfolio piece. Viewers page sideways through ten cards set on a red polka-dot backdrop, with a spinning 3D gift box, 3D monthly revenue bars, a customer retention heatmap and a live stock-budget slider. Also known as a data story, analytics case study or pitch deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a portfolio case study shown to hiring managers
+   IDEA the deck is a stack of gift tags laid on the shop's own Red Retrospot wrapping paper
+   PICTURE one large graphic per card: 3D gift box, 3D monthly bars, Pareto curve, cohort heatmap, live stock slider
+   COLOUR retrospot red paper with white dots, white tag cards, ink near-black, pink support, deep green for gains
+   TYPE Archivo 800 display + Inter text
+   LAYOUT one card per screen, sideways snap; laptop: text left, picture right or below; phone: stacked, card scrolls */
+:root{color-scheme:light dark;--stage:light-dark(#eef0f3,#141519);--dot:light-dark(rgba(20,22,30,.045),rgba(255,255,255,.035));--card:light-dark(#ffffff,#1c1a1e);--ink:light-dark(#17161b,#f4eff0);--mute:light-dark(#5b5760,#bdb5b8);--red:light-dark(#c81d2c,#ff5f6b);--pink:light-dark(#f6c9d0,#5b2b34);--soft:light-dark(#faf2f3,#26222a);--line:light-dark(#e9e1e3,#36313b);--green:light-dark(#0e6a4f,#4fd1a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden;background-color:var(--stage);background-image:radial-gradient(circle,var(--dot) 5px,transparent 6px),radial-gradient(circle,var(--dot) 5px,transparent 6px);background-size:44px 44px;background-position:0 0,22px 22px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,54px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}.lead{font-size:17px;color:var(--mute);max-width:62ch}.note{font-size:14px;color:var(--mute)}
+a{color:var(--red);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{height:60px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,16px);color:var(--ink)}
+.top b{font-family:Archivo,sans-serif;font-size:17px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--red);border-color:var(--red)}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--red);box-shadow:0 1px 3px rgba(15,20,30,.08);font:800 20px Archivo,sans-serif;cursor:pointer}
+.nav:focus-visible,.dots button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:600px){.dots{display:none}}
+</style>
+<header class="top">
+<b>A gift shop's year in data</b>
+<div class="dots" id="dots"></div>
+<button class="askbtn" id="askOpen" hidden aria-haspopup="dialog">Ask a question</button>
+<button class="nav" id="prev" aria-label="Previous slide">‹</button>
+<button class="nav" id="next" aria-label="Next slide">›</button>
+</header>
+
+<style>
+.deck{height:calc(100% - 60px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;overflow-y:auto;padding:8px max(3vw,14px) 24px;perspective:1600px;display:grid;align-items:start;justify-items:center}
+@media(min-height:700px){.slide{align-items:center}}
+.card{width:min(1140px,100%);background:var(--card);border-radius:20px;padding:clamp(20px,3.2vw,46px);box-shadow:0 1px 2px rgba(15,20,30,.06),0 14px 36px rgba(15,20,30,.09);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out;display:grid;gap:22px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px}
+.kpi{border-top:3px solid var(--red);padding-top:8px}
+.kpi .v{font:800 clamp(28px,3.4vw,40px)/1.05 Archivo,sans-serif;letter-spacing:-.02em}
+.kpi .l{font-size:14px;color:var(--mute)}
+.mark{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mark li{padding-left:22px;position:relative}
+.mark li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 -10px}
+.tag{justify-self:start;display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--pink);color:var(--ink)}
+</style>
+<main class="deck" id="deck">
+
+<!-- 1 Title -->
+<style>
+.box-wrap{height:clamp(260px,34vw,380px);display:grid;place-items:center;perspective:900px;cursor:grab;touch-action:pan-y}
+.box{--s:clamp(130px,15vw,190px);width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(var(--spin,30deg));animation:spin 18s linear infinite}
+.box.drag{animation:none}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0deg)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.f{position:absolute;inset:0;background-color:#c81d2c;background-image:linear-gradient(90deg,transparent 42%,#fff 42%,#fff 58%,transparent 58%),radial-gradient(circle,rgba(255,255,255,.55) 4px,transparent 5px);background-size:100% 100%,26px 26px;border:1px solid rgba(0,0,0,.15)}
+.f1{transform:translateZ(calc(var(--s)/2))}.f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2));filter:brightness(.82)}.f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.82)}
+.f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background-image:linear-gradient(90deg,transparent 42%,#fff 42%,#fff 58%,transparent 58%),linear-gradient(0deg,transparent 42%,#fff 42%,#fff 58%,transparent 58%),radial-gradient(circle,rgba(255,255,255,.55) 4px,transparent 5px);background-size:100% 100%,100% 100%,26px 26px;filter:brightness(1.08)}
+.f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.6)}
+.bow{position:absolute;left:50%;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateY(calc(var(--s)/-2)) rotateX(90deg)}
+.bow i{position:absolute;width:calc(var(--s)*.34);height:calc(var(--s)*.2);border:7px solid #fff;border-radius:50%;left:calc(var(--s)*-.34);top:-10px;transform:rotateX(-90deg) rotateZ(-18deg);transform-origin:right center}
+.bow i+i{left:0;transform:rotateX(-90deg) rotateZ(18deg);transform-origin:left center}
+.hint{text-align:center}
+</style>
+<section class="slide" aria-label="Title">
+<div class="card">
+<div class="split">
+<div style="display:grid;gap:18px">
+<p class="tag">Business analysis portfolio</p>
+<h1>Gift shop sales story</h1>
+<p class="lead">What 541,909 rows of online orders say about Christmas, best sellers and loyal customers. Data: UCI Online Retail, a UK gift wholesaler, December 2010 to December 2011.</p>
+<p style="font-weight:700">Anupama Deshwal · Excel, Power Query, Solver, Tableau</p>
+</div>
+<div><div class="box-wrap" id="boxWrap"><div class="box" id="box"><div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div><div class="f f5"></div><div class="f f6"></div><div class="bow"><i></i><i></i></div></div></div><p class="note hint">Drag the parcel to turn it</p></div>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="v num">£10.0m</div><div class="l">real sales</div></div>
+<div class="kpi"><div class="v num">19,777</div><div class="l">orders</div></div>
+<div class="kpi"><div class="v num">4,334</div><div class="l">customers</div></div>
+<div class="kpi"><div class="v num">4,020</div><div class="l">products</div></div>
+</div>
+</div>
+</section>
+
+<!-- 1b Executive summary -->
+<style>.act{font-size:14px;border-top:1px solid var(--line);padding-top:10px}.act b{color:var(--red)}</style>
+<section class="slide" aria-label="Executive summary">
+<div class="card">
+<p class="kick">Executive summary</p>
+<h2>Three findings, three actions</h2>
+<div class="cols3">
+<div class="panel"><h3>Christmas drives the year</h3><p>September to November brings in 37.5% of annual sales, and November is the peak month.</p><p class="act"><b>Action:</b> buy peak stock by August using the Solver plan: £53.7k expected profit on a £60k budget.</p></div>
+<div class="panel"><h3>New customers rarely return quickly</h3><p>Only about 1 in 5 new customers orders again the following month, although 65% return eventually.</p><p class="act"><b>Action:</b> test a first-month welcome campaign, worth an estimated £35k to £140k a year.</p></div>
+<div class="panel"><h3>The best seller has a returns problem</h3><p>The Regency Cakestand is returned at 5.6% of sales value, against 2.3% across all products.</p><p class="act"><b>Action:</b> trial better packaging, worth about £4.9k a year.</p></div>
+</div>
+<p class="note"><b>My role:</b> I profiled and cleaned 541,909 rows in Power Query, built the analysis and Solver model in Excel, and published the dashboard on Tableau Public.</p>
+</div>
+</section>
+
+<!-- 2 Brief -->
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+@media(max-width:820px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.numc{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 18px Archivo,Inter,sans-serif}
+.q3{font-style:italic;color:var(--red);font-size:16px}
+.panel{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+</style>
+<section class="slide" aria-label="The brief">
+<div class="card">
+<p class="kick">The brief</p>
+<h2>Three teams, three questions</h2>
+<div class="cols3">
+<div class="panel"><span class="numc">1</span><h3>Purchasing</h3><p class="q3">How much stock do we need, and when?</p><p class="note">Seasonality and a stock plan within budget</p></div>
+<div class="panel"><span class="numc">2</span><h3>Marketing</h3><p class="q3">Do new customers come back?</p><p class="note">Cohort retention and a welcome campaign</p></div>
+<div class="panel"><span class="numc">3</span><h3>Sales and ops</h3><p class="q3">Which products and days matter most?</p><p class="note">Pareto, returns and day-of-week patterns</p></div>
+</div>
+</div>
+</section>
+
+<!-- 3 Data quality -->
+<style>
+.dq{display:grid;gap:10px}
+.dqr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;gap:12px;align-items:center}
+.dqt{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.dqt i{display:block;height:100%;min-width:3px;background:var(--red);border-radius:4px}
+.dqr .d{font-size:13px;color:var(--mute);min-width:9.5em;text-align:right}
+@media(max-width:600px){.dqr{grid-template-columns:minmax(0,1fr) max-content}.dqt{grid-column:1/-1;order:3}}
+.callout{border-left:0;background:var(--pink);border-radius:14px;padding:16px 18px}
+</style>
+<section class="slide" aria-label="Data quality">
+<div class="card">
+<div class="split" style="align-items:start">
+<div style="display:grid;gap:14px">
+<p class="kick">Step 1: clean the data</p>
+<h2>One in four rows needed a flag before analysis</h2>
+<div class="callout"><h3 style="margin-bottom:6px">Flag, don't delete</h3><p>Each issue got a 0/1 flag column in Power Query, so nothing was lost.</p><p style="margin-top:8px"><b>The check that caught a bug:</b> my flag counted 2,696 fees but COUNTIF found 2,697. A lowercase "m" code slipped past. Text.Upper fixed it.</p></div>
+</div>
+<div class="dq" id="dq"></div>
+</div>
+<p class="note">Rows: 541,909 raw, 536,641 after removing duplicates. Bar length is the number of rows affected.</p>
+</div>
+</section>
+
+<!-- 4 Seasonality: 3D bars -->
+<style>
+.bars3{height:clamp(240px,30vw,320px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);align-items:end;padding:22px 14px 0 0}
+.col{display:grid;grid-template-rows:1fr auto;height:100%;align-items:end;justify-items:stretch;gap:6px}
+.b3{--d:clamp(6px,.9vw,11px);--c:var(--pink);position:relative;height:0;background:var(--c);transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.b3::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--d);background:var(--c);filter:brightness(1.15);transform:skewX(-45deg);transform-origin:bottom left}
+.b3::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:var(--d);background:var(--c);filter:brightness(.72);transform:skewY(-45deg);transform-origin:top left}
+.b3.hi{--c:var(--red)}
+.b3 span{position:absolute;bottom:calc(100% + var(--d) + 4px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s}
+.col:hover .b3 span,.col:focus-within .b3 span,.b3.hi span{opacity:1}
+.m{font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:600px){.b3 span{display:none}.col:hover .b3 span{display:block}}
+.on .b3{height:var(--h)}
+</style>
+<section class="slide" aria-label="Seasonality">
+<div class="card">
+<div class="split">
+<div style="display:grid;gap:16px">
+<p class="kick">Purchasing: when</p>
+<h2>Christmas starts in September</h2>
+<p class="lead">The 3-month average is flat for most of the year, then climbs from September as shops stock up for Christmas. November alone is 15% of the year, nearly double an average month.</p>
+<div class="kpis"><div class="kpi"><div class="v num">37.5%</div><div class="l">of sales in Sep to Nov</div></div><div class="kpi"><div class="v num">£1.45m</div><div class="l">November 2011, the peak</div></div></div>
+<p class="note">So what: order A-class stock by August and plan extra warehouse staff for the peak. Shares are of the 12 full months, December 2010 to November 2011; December 2011 has only nine days of data and is left out.</p>
+</div>
+<div><div class="bars3" id="mon"></div><p class="note" style="margin-top:8px">Monthly product sales, £. Hover a bar for its value.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5 Products: Pareto -->
+<style>
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--mute)}
+.top10{display:grid;gap:7px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:3px 10px;font-size:14px}
+.t .bar{grid-column:1/-1;height:9px;background:var(--soft);border-radius:3px}.t .bar i{display:block;height:100%;background:var(--red);border-radius:3px;box-shadow:3px 3px 0 color-mix(in srgb,var(--red) 45%,transparent)}
+.t:first-child{font-weight:600}
+</style>
+<section class="slide" aria-label="Products">
+<div class="card">
+<p class="kick">Sales: what</p>
+<h2>No single product carries the business</h2>
+<div class="split" style="align-items:start">
+<div style="display:grid;gap:10px"><div class="fig" id="par"></div><p class="note">Cumulative share of revenue as products are added, best seller first. 868 of 4,020 products (21.6%) reach 80%.</p></div>
+<div style="display:grid;gap:12px"><h3>Top 10 products by revenue</h3><div class="top10" id="top"></div><p class="note">The best seller, the Regency Cakestand, is just 1.7% of revenue. My small sample had put it at 35%.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 6 Customers: cohort heatmap -->
+<style>
+.hm{display:grid;grid-template-columns:minmax(4.5em,max-content) minmax(4em,max-content) repeat(6,minmax(0,1fr));gap:4px;font-size:13px}
+.hm div{padding:7px 4px;text-align:center;border-radius:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm .h{color:var(--mute);font-weight:600;background:none}
+.hm .c{transition:transform .15s,box-shadow .15s;cursor:default}
+.hm .c:hover{transform:translateY(-3px) scale(1.12);box-shadow:3px 4px 0 rgba(0,0,0,.18);position:relative;z-index:2}
+.hm .rl{text-align:left;color:var(--mute)}
+</style>
+<section class="slide" aria-label="Customers">
+<div class="card">
+<div class="split" style="align-items:start">
+<div style="display:grid;gap:16px">
+<p class="kick">Marketing: who comes back</p>
+<h2>Only 1 in 5 new customers returns the next month</h2>
+<p class="lead">Each row is a group of customers who first bought in the same month. For the January to October 2011 groups, an average of 20% returned in month 1, and most later months sit between 20 and 25%.</p>
+<div class="kpis"><div class="kpi"><div class="v num">20%</div><div class="l">month-1 return rate</div></div><div class="kpi"><div class="v num">65%</div><div class="l">of customers ordered twice or more</div></div></div>
+<p class="note">Grey cells fall in December 2011, which has only nine days of data, so their low values are not real churn. December 2010 is left out because many of its "new" customers were existing ones. Rows without a customer ID (25%) cannot be tracked and are excluded.</p>
+</div>
+<div style="overflow-x:auto"><div class="hm" id="hm"></div></div>
+</div>
+</div>
+</section>
+
+<!-- 7 Returns and weekdays -->
+<style>
+.rr{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) max-content;gap:12px;align-items:center}
+.rtrack{height:26px;background:var(--soft);border-radius:6px;position:relative}
+.rtrack i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:6px;box-shadow:4px 4px 0 color-mix(in srgb,var(--red) 40%,transparent)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:170px}
+.dcol{display:grid;grid-template-rows:auto 1fr auto;height:100%;align-items:end;gap:4px;text-align:center;font-size:12px}
+.dcol .b3{--d:7px}
+</style>
+<section class="slide" aria-label="Returns and weekdays">
+<div class="card">
+<p class="kick">Sales and ops: risks and rhythm</p>
+<h2>The best seller is returned more than twice as often</h2>
+<div class="split" style="align-items:start">
+<div style="display:grid;gap:14px">
+<p class="lead">Excluding two bulk orders that were reversed minutes later, 2.3% of sales value came back. The Regency Cakestand came back at 5.6%, about £9,700 in the year. It is large and fragile, so packaging is the first thing to check.</p>
+<div class="rr">
+<div class="rrow"><span>All products</span><div class="rtrack"><i style="width:23%"></i></div><b class="num">2.3%</b></div>
+<div class="rrow"><span>Regency Cakestand</span><div class="rtrack"><i style="width:56%"></i></div><b class="num">5.6%</b></div>
+</div>
+<p class="note">Bar scale: 0 to 10% of sales value returned.</p>
+</div>
+<div style="display:grid;gap:10px"><h3>Revenue by weekday: Thursday leads, Saturday is empty</h3><div class="days" id="days"></div><p class="note">No orders are taken on Saturdays, which is a business rule worth confirming, not missing data.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 8 Solver -->
+<style>
+.ctrl{display:grid;gap:8px}
+.ctrl label{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);cursor:pointer}
+.sol{display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;font-size:14px}
+.strack{grid-column:1/-1;height:18px;background:var(--soft);border-radius:4px;position:relative}
+.strack i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:4px;transition:width .25s;box-shadow:4px 4px 0 color-mix(in srgb,var(--green) 35%,transparent)}
+.strack b{position:absolute;top:-3px;bottom:-3px;left:20%;width:2px;background:var(--ink)}
+.big{font:800 clamp(36px,5vw,60px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--green)}
+.warn{color:var(--red);font-weight:600}
+</style>
+<section class="slide" aria-label="Christmas stock plan">
+<div class="card">
+<div class="split">
+<div style="display:grid;gap:16px">
+<p class="kick">Purchasing: how much</p>
+<h2>A £60k Christmas stock plan, optimised with Solver</h2>
+<p class="lead">Excel Solver split the budget across the five top peak-season products to maximise profit, ordering at least 20% of last year's units of each and never more than last year sold. Move the budget to rerun it.</p>
+<div class="ctrl"><label for="bud">Stock budget: <span class="num" id="budv">£60,000</span></label><input type="range" id="bud" min="21000" max="110000" step="1000" value="60000"></div>
+<div class="kpis"><div class="kpi" style="border-color:var(--green)"><div class="big num" id="prof">£53,677</div><div class="l">expected profit</div></div><div class="kpi" style="border-color:var(--green)"><div class="v num" id="cost">£60,000</div><div class="l">spent</div></div></div>
+<p class="note">Cost percentages are assumptions (50 to 65% of price) because the data has no costs. The cakestand gets the minimum only because its assumed margin is lowest, so confirm real costs before ordering. The model also assumes every unit ordered is sold.</p>
+</div>
+<div class="sol" id="sol"></div>
+</div>
+</div>
+</section>
+
+<!-- 9 Sample vs full -->
+<style>
+.db{display:grid;gap:14px}
+.drow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) max-content;gap:12px;align-items:center;font-size:14px}
+.dtrack{height:24px;position:relative;border-bottom:1px solid var(--line)}
+.dtrack .ln{position:absolute;top:50%;height:3px;background:var(--line);transform:translateY(-50%)}
+.dtrack .p{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%)}
+.p.s{background:var(--pink);border:2px solid var(--red)}.p.f{background:var(--red)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+@media(max-width:600px){.drow{grid-template-columns:minmax(0,1fr) max-content}.dtrack{grid-column:1/-1;order:3}}
+</style>
+<section class="slide" aria-label="Sample versus full data">
+<div class="card">
+<p class="kick">Lesson learned</p>
+<h2>My 299-row sample told the wrong story</h2>
+<p class="lead">I built the method on a small sample, then reran it on all 536,641 rows. The method held; the findings did not. The sample was also picked from repeat buyers, which inflated loyalty.</p>
+<div class="split" style="align-items:start">
+<div class="db" id="db"></div>
+<div style="display:grid;gap:12px">
+<div class="words"><div class="panel"><h3>Best day</h3><p>Sample: Friday. Full data: <b>Thursday</b></p></div><div class="panel"><h3>Peak month</h3><p>Sample: May. Full data: <b>November</b></p></div></div>
+<p class="note"><span class="p s" style="display:inline-block;position:static;width:12px;height:12px;border-radius:50%;vertical-align:-1px"></span> sample &nbsp; <span class="p f" style="display:inline-block;position:static;width:12px;height:12px;border-radius:50%;vertical-align:-1px"></span> full data. Lesson: prototype on a sample, decide on the full data.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10 Recommendations -->
+<style>
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.recs{grid-template-columns:minmax(0,1fr)}}
+.rec{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start;transition:transform .2s,box-shadow .2s}
+.rec:hover{transform:translateY(-4px);box-shadow:6px 8px 0 rgba(0,0,0,.14)}
+.rec .v{font:800 clamp(28px,3vw,38px)/1 Archivo,sans-serif;color:var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px}
+</style>
+<section class="slide" aria-label="Recommendations">
+<div class="card">
+<p class="kick">Recommendations</p>
+<h2>Three recommendations, each with a first step</h2>
+<div class="recs">
+<div class="rec"><div class="v num">≈£86k</div><p class="note">extra revenue a year; range £35k to £140k</p><h3>Welcome new customers back</h3><p>3,450 customers joined in 2011 and about 20% ordered again the next month. Each extra point of return is about 35 customers at £507 an order, roughly £17k. A 5-point lift gives the central estimate.</p><p class="act"><b>First step:</b> Marketing tests a welcome email on half of January's new customers.</p></div>
+<div class="rec"><div class="v num">£53.7k</div><p class="note">expected profit on £60k of stock, if it all sells</p><h3>Plan peak stock with Solver</h3><p>September to November is 37.5% of sales. Order the top lines by August using the Solver mix.</p><p class="act"><b>First step:</b> Finance confirms real unit costs by June; Purchasing reruns the model.</p></div>
+<div class="rec"><div class="v num">≈£4.9k</div><p class="note">returns avoided a year</p><h3>Fix cakestand packaging</h3><p>Returns cost about £9,700 a year. If better packaging halves them, the shop keeps about £4,850 on its best seller.</p><p class="act"><b>First step:</b> Operations trials new packing on one batch and tracks returns for a quarter.</p></div>
+</div>
+<p class="note">These values are different kinds of number and are not added together. Limits: one year of data, so seasonality is not confirmed across years; 25% of rows have no customer ID; profit figures use assumed costs and full sell-through.</p>
+<div class="links"><a href="https://public.tableau.com/views/OnlineRetailSalesAnalysis_17969141139240/Dashboard">Open the live Tableau dashboard</a><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Data: UCI Online Retail</a><span class="note">Built with Excel, Power Query, Solver and Tableau Public</span></div>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')],dots=document.getElementById('dots');
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+let cur=0;
+dots.innerHTML=slides.map((s,i)=>`<button aria-label="Go to slide ${i+1}: ${s.getAttribute('aria-label')}"></button>`).join('');
+const db=[...dots.children];
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+db.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){cur=slides.indexOf(e.target);e.target.classList.add('on');db.forEach((b,i)=>b.setAttribute('aria-current',i===cur))}})},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+slides[0].classList.add('on');
+
+/* card tilt */
+const fine=false; /* tilt switched off for a calmer, professional feel */
+if(fine)slides.forEach(s=>{const c=s.querySelector('.card');s.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*4+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*4+'deg')});s.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
+
+/* drag the gift box */
+const box=document.getElementById('box'),bw=document.getElementById('boxWrap');let sx=null,base=30;
+bw.addEventListener('pointerdown',e=>{sx=e.clientX;const m=getComputedStyle(box).transform;box.classList.add('drag');box.style.setProperty('--spin',base+'deg');bw.setPointerCapture(e.pointerId)});
+bw.addEventListener('pointermove',e=>{if(sx===null)return;box.style.setProperty('--spin',base+(e.clientX-sx)*.6+'deg')});
+const up=e=>{if(sx===null)return;base+=(e.clientX-sx)*.6;sx=null};
+bw.addEventListener('pointerup',up);bw.addEventListener('pointercancel',up);
+
+/* data quality */
+const DQ=[['Duplicate rows',5268,'Removed'],['No customer ID',135037,'Flagged, kept for revenue'],['December 2011 is partial',25246,'Left out of trends'],['Cancelled lines',9251,'Flagged, analysed as returns'],['Postage, fees, adjustments',2697,'Flagged, not products'],['Zero or negative price',2512,'Flagged, excluded'],['Bulk orders reversed same day',4,'Treated as outliers']];
+document.getElementById('dq').innerHTML=DQ.map(([n,v,d])=>`<div class="dqr"><span>${n}</span><div class="dqt"><i style="width:${v/135037*100}%"></i></div><span class="d"><b class="num">${v.toLocaleString('en-GB')}</b> rows<br>${d}</span></div>`).join('');
+
+/* monthly 3D bars */
+const MON=[['Dec',776315],['Jan',593456],['Feb',508082],['Mar',690592],['Apr',515900],['May',740472],['Jun',738234],['Jul',688803],['Aug',735770],['Sep',1029245],['Oct',1104064],['Nov',1453266]];
+const mx=Math.max(...MON.map(m=>m[1]));
+document.getElementById('mon').innerHTML=MON.map(([m,v],i)=>`<div class="col" tabindex="0"><div class="b3${i>=9?' hi':''}" style="--h:${v/mx*100}%;transition-delay:${i*40}ms"><span>£${(v/1e6).toFixed(2)}m</span></div><div class="m">${m}</div></div>`).join('');
+
+/* Pareto curve */
+const PX=[0,1,2,5,10,15,20,25,30,40,50,60,70,80,90,100],PY=[0,17.6,26.9,44.5,60.8,71.1,78.2,83.3,87.2,92.7,96,98.1,99.2,99.8,100,100];
+const par=document.getElementById('par');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');par.appendChild(svg);
+const draw=()=>{const W=par.clientWidth,H=par.clientHeight,L=40,R=16,T=14,B=30,x=v=>L+v/100*(W-L-R),y=v=>T+(1-v/100)*(H-T-B);
+const pts=PX.map((v,i)=>`${x(v)},${y(PY[i])}`).join(' ');
+const tk=[0,25,50,75,100].map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}%</text>`).join('');
+const xt=[0,20,50].map(t=>`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${t}%</text>`).join('');
+svg.innerHTML=`${tk}${xt}<polygon points="${L},${y(0)} ${pts} ${x(100)},${y(0)}" fill="color-mix(in srgb,var(--red) 14%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3"/><line x1="${x(21.6)}" x2="${x(21.6)}" y1="${y(80)}" y2="${y(0)}" stroke="var(--ink)" stroke-dasharray="4 4"/><line x1="${L}" x2="${x(21.6)}" y1="${y(80)}" y2="${y(80)}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${x(21.6)}" cy="${y(80)}" r="6" fill="var(--red)" stroke="var(--card)" stroke-width="2"/><text x="${x(21.6)+12}" y="${y(80)+22}" style="fill:var(--ink);font-weight:600">21.6% of products = 80% of revenue</text><text x="${W-R}" y="${H-8}" text-anchor="end">100% of products</text>`};
+const ro=new ResizeObserver(draw);ro.observe(par);
+
+/* top 10 */
+const TOP=[['Regency Cakestand 3 Tier',174157],['White Hanging Heart T-Light Holder',106237],['Party Bunting',99445],['Jumbo Bag Red Retrospot',94160],['Rabbit Night Light',66870],["Paper Chain Kit 50's Christmas",64876],['Assorted Colour Bird Ornament',58928],['Chilli Lights',54096],['Spotty Bunting',42513],['Jumbo Bag Pink Polkadot',42401]];
+document.getElementById('top').innerHTML=TOP.map(([n,v])=>`<div class="t"><span>${n}</span><b class="num">£${Math.round(v/1000)}k</b><div class="bar"><i style="width:${v/TOP[0][1]*100}%"></i></div></div>`).join('');
+
+/* cohort heatmap */
+const CO=[['Jan',416,[21.9,26.7,22.8,31.7,28.8,24.8]],['Feb',380,[18.7,18.7,28.7,27.1,24.5,25.5]],['Mar',452,[14.8,25.2,19.9,22.3,16.8,26.8]],['Apr',300,[21.0,20.3,21.0,19.7,22.7,21.7]],['May',284,[19.0,17.3,17.3,20.8,23.2,26.4]],['Jun',242,[17.4,15.7,26.4,23.1,33.1,9.5]],['Jul',187,[17.6,20.3,22.5,27.3,11.2,null]],['Aug',169,[20.1,24.3,24.3,12.4,null,null]],['Sep',299,[23.4,30.1,11.4,null,null,null]],['Oct',357,[23.5,11.5,null,null,null,null]],['Nov',323,[11.1,null,null,null,null,null]]];
+const head=`<div class="h rl">First month</div><div class="h">New</div>${[1,2,3,4,5,6].map(m=>`<div class="h">M${m}</div>`).join('')}`;
+document.getElementById('hm').innerHTML=head+CO.map(([m,n,r])=>`<div class="rl">${m} 2011</div><div class="num">${n}</div>${r.map((v,i)=>v===null?'<div></div>':(CO.findIndex(c=>c[0]===m)+i+2===12)?`<div class="c" title="December 2011: only nine days of data" style="background:repeating-linear-gradient(135deg,var(--soft) 0 5px,var(--line) 5px 7px);color:var(--mute)">${Math.round(v)}%</div>`:`<div class="c" title="${m} 2011 starters: ${v}% bought again in month ${i+1}" style="background:color-mix(in srgb,var(--red) ${Math.min(80,v*2.3)}%,var(--card));color:${v>26?'#fff':'var(--ink)'}">${Math.round(v)}%</div>`).join('')}`).join('');
+
+/* weekdays */
+const DAYS=[['Mon',1684265],['Tue',2009107],['Wed',1783649],['Thu',2133717],['Fri',1610880],['Sat',0],['Sun',798812]];
+const dm=Math.max(...DAYS.map(d=>d[1]));
+document.getElementById('days').innerHTML=DAYS.map(([d,v])=>`<div class="dcol"><span class="num">${v?'£'+(v/1e6).toFixed(1)+'m':'none'}</span><div style="height:100%;display:flex;align-items:end"><div class="b3${d==='Thu'?' hi':''}" style="--h:${v/dm*100}%;width:100%"></div></div><span>${d}</span></div>`).join('');
+
+/* Solver */
+const P=[['Paper Chain Kit',3.35,.50,13427],['White Hanging Heart T-Light',2.88,.50,9139],['Rabbit Night Light',2.21,.55,21451],['Jumbo Bag Red Retrospot',1.97,.60,15719],['Regency Cakestand 3 Tier',12.61,.65,2907]];
+const sol=document.getElementById('sol'),bud=document.getElementById('bud');
+sol.innerHTML=P.map((p,i)=>`<div class="srow"><span>${p[0]} <span class="note">(${Math.round((1-p[2])*100)}% margin)</span></span><b class="num" id="q${i}"></b><div class="strack"><i id="w${i}"></i><b title="Minimum: 20% of last year"></b></div></div>`).join('')+'<p class="note">Bar: units ordered as a share of last year\'s peak-season units. Black tick: the 20% minimum.</p>';
+const run=()=>{const B=+bud.value;let q=P.map(p=>.2*p[3]),spend=q.reduce((a,x,i)=>a+x*P[i][1]*P[i][2],0),rem=B-spend;
+[...P.keys()].sort((a,b)=>P[a][2]-P[b][2]).forEach(i=>{const uc=P[i][1]*P[i][2],add=Math.max(0,Math.min(P[i][3]-q[i],rem/uc));q[i]+=add;rem-=add*uc});
+const cost=q.reduce((a,x,i)=>a+x*P[i][1]*P[i][2],0),prof=q.reduce((a,x,i)=>a+x*P[i][1]*(1-P[i][2]),0);
+document.getElementById('budv').textContent=gbp(B);document.getElementById('prof').textContent=gbp(prof);document.getElementById('cost').textContent=gbp(cost)+(B>cost+500?' (demand capped)':'');
+P.forEach((p,i)=>{document.getElementById('q'+i).textContent=Math.round(q[i]).toLocaleString('en-GB')+' of '+p[3].toLocaleString('en-GB');document.getElementById('w'+i).style.width=q[i]/p[3]*100+'%'})};
+bud.addEventListener('input',run);run();
+
+/* sample vs full */
+const SF=[['Top product share of revenue',35,1.7],['Products needed for 80% of revenue',44,21.6],['Orders with only one product',53,7.6],['Customers who ordered again',86,65]];
+document.getElementById('db').innerHTML=SF.map(([n,s,f])=>`<div class="drow"><span>${n}</span><div class="dtrack"><div class="ln" style="left:${Math.min(s,f)}%;width:${Math.abs(s-f)}%"></div><div class="p s" style="left:${s}%" title="Sample ${s}%"></div><div class="p f" style="left:${f}%" title="Full data ${f}%"></div></div><span class="num">${s}% → <b>${f}%</b></span></div>`).join('');
+}
+</script>
+
+<style>
+.askbtn{height:40px;border-radius:99px;border:0;background:var(--red);color:#fff;font:700 14px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}
+.askbtn:hover{filter:brightness(1.08)}
+.askbtn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:600px){.askbtn{padding:0 12px;font-size:13px}}
+.ask{position:fixed;inset:auto 16px 16px auto;width:min(440px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 92px));background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:grid;grid-template-rows:auto 1fr auto;z-index:50;overflow:hidden}
+.ask[hidden]{display:none}
+.ask header{display:flex;align-items:center;gap:10px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.ask header h3{margin-right:auto;font-size:18px}
+.ask header button{width:34px;height:34px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}
+.ask .log{overflow-y:auto;padding:14px 18px;display:grid;gap:12px;align-content:start}
+.ask .intro{font-size:14px;color:var(--mute)}
+.ask .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ask .chips button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 12px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.ask .chips button:hover{border-color:var(--red)}
+.ask .q{justify-self:end;background:var(--red);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%;font-size:14px}
+.ask .a{background:var(--soft);border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:92%;font-size:14px;white-space:pre-wrap}
+.ask .a.err{color:var(--red)}
+.ask form{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.ask input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:10px 14px;font:15px Inter,system-ui,sans-serif;background:var(--card);color:var(--ink)}
+.ask input:focus{outline:2px solid var(--red);outline-offset:1px}
+.ask form button{border:0;border-radius:99px;background:var(--red);color:#fff;font:700 14px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.ask form button:disabled{opacity:.5;cursor:default}
+.ask .fine{font-size:12px;color:var(--mute);padding:0 18px 12px}
+</style>
+<div class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
+<header><h3 id="askTitle">Ask about this project</h3><button id="askClose" aria-label="Close">×</button></header>
+<div class="log" id="askLog" aria-live="polite">
+<p class="intro">Ask anything about the analysis: the findings, the methods, the data or the recommendations. Answers come only from this project's results.</p>
+<div class="chips" id="askChips">
+<button type="button">Why does November sell the most?</button>
+<button type="button">How was the data cleaned?</button>
+<button type="button">How was the £86k worked out?</button>
+<button type="button">What would you do next?</button>
+</div>
+</div>
+<div>
+<form id="askForm"><input id="askInput" maxlength="400" placeholder="Type your question" aria-label="Your question" autocomplete="off"><button id="askSend" type="submit">Ask</button></form>
+<p class="fine">Answered by Claude using your own Claude account. It may make mistakes.</p>
+</div>
+</div>
+<script>
+{
+const FACTS = `PROJECT: Business analysis portfolio project by Anupama Deshwal. Data: public UCI "Online Retail" dataset, a UK-based online gift wholesaler (many customers are shops), 541,909 order lines, 1 Dec 2010 to 9 Dec 2011. Tools: Excel (Power Query, pivot tables, formulas, Solver), Tableau Public, PowerPoint. Stakeholders in the brief: Purchasing (how much stock, when), Marketing (do new customers come back), Sales and operations (which products and days matter).
+
+DATA CLEANING: Profiled first, then flagged problems with 0/1 columns instead of deleting rows. Issues: 135,037 rows (25%) with no customer ID (kept for revenue, excluded from customer analysis); 25,246 rows in December 2011, which has only 9 days (left out of trends); 9,251 cancelled lines (invoice numbers starting with C, treated as returns); 5,268 duplicate rows (removed); 2,697 postage, fees and adjustment lines (not products); 2,512 zero or negative prices (excluded); two bulk orders of 80,995 and 74,215 units reversed the same day (outliers, excluded). Every flag was reconciled against COUNTIF. That check found a bug: one flag counted 2,696 rows but COUNTIF found 2,697, because Power Query is case-sensitive and a lowercase "m" code slipped past; Text.Upper fixed it.
+
+HEADLINES: About £10.0m of product sales, nearly 20,000 orders, 4,334 known customers, 4,020 products. Average order value about £507.
+
+SEASONALITY: Monthly sales (£): Dec 2010 776k, Jan 593k, Feb 508k, Mar 691k, Apr 516k, May 740k, Jun 738k, Jul 689k, Aug 736k, Sep 1.03m, Oct 1.10m, Nov 1.45m. Sales are fairly flat Jan to Aug, then climb. September to November is 37.5% of the 12 full months' sales; November alone is about 15% and almost three times February. The peak is November, not December, because customers are mostly shops buying stock ahead of Christmas. Implication: Christmas stock should be in by August. Only one year of data, so seasonality is not confirmed across years.
+
+PRODUCTS (Pareto): 868 of 4,020 products (21.6%) make 80% of revenue. The top product, the Regency cake stand (3 tier), is only 1.7% of revenue (£174k), so concentration risk is low. Top 10: Regency cake stand £174k, White hanging heart t-light holder £106k, Party bunting £99k, Jumbo bag red retrospot £94k, Rabbit night light £67k, Paper chain kit 50s Christmas £65k, Assorted colour bird ornament £59k, Chilli lights £54k, Spotty bunting £43k, Jumbo bag pink polkadot £42k.
+
+WEEKDAYS: Thursday is busiest (£2.13m), then Tuesday £2.01m, Wednesday £1.78m, Monday £1.68m, Friday £1.61m, Sunday £0.80m. No orders on Saturdays (a business rule, not missing data). Useful for warehouse staffing.
+
+CUSTOMERS (cohort retention): Customers grouped by first-order month. For the January to October 2011 groups, about 20% (1 in 5) ordered again in the very next month; later months mostly 20 to 25%. Yet 65% of customers ordered more than once over the year, so the weak point is the first month. Cells that fall in December 2011 look low (about 10 to 12%) only because that month has 9 days of data, so they were greyed out. December 2010 was left out as a first month, because many "new" customers then were existing ones. Only 7.6% of orders contain a single product.
+
+RETURNS: Excluding the two reversed bulk orders, 2.3% of sales value was returned. The Regency cake stand was returned at 5.6% (£9,697 of £174,157), more than twice the average; it is large and fragile, so packaging is the first suspect. The white hanging heart t-light holder was returned at 6.2%, also more than twice the average.
+
+SOLVER STOCK PLAN: Excel Solver (Simplex LP) split a £60,000 Christmas stock budget across five best sellers to maximise profit. Rules: spend at most £60k; order at least 20% and at most 100% of last peak season's units. Assumed cost as % of price (the data has no costs): Rabbit night light 55%, Paper chain kit 50%, Regency cake stand 65%, Jumbo bag red retrospot 60%, White hanging heart 50%. Result: about £53,700 expected profit; it fully stocks the lower-cost lines (paper chain kit, white hanging heart) and keeps the cake stand at its minimum because it earns least per pound spent. Assumes every unit sells.
+
+SAMPLE VS FULL DATA: The method was first built on a 299-row sample, which got most headlines wrong: top product share 35% (full 1.7%), products for 80% of sales 44% (full 21.6%), single-product orders 53% (full 7.6%), repeat customers 86% (full 65%), busiest day Friday (full Thursday), peak month May (full November). The sample only kept customers with 2 to 12 orders, so it was biased towards loyal repeat buyers. Lesson: always check how a sample was drawn.
+
+RECOMMENDATIONS (values measure different things and are not added together):
+1. Welcome campaign for new customers in their first month: about £86,000 extra revenue a year (range £35k to £140k). Basis: 3,450 new customers in 2011; each extra percentage point of month-1 return is about 35 customers x £507 per order, about £17k; a 5-point lift (20% to 25%) gives £86k. First step: Marketing tests a welcome email on half of January's new customers.
+2. Christmas stock plan with Solver: about £53,700 expected profit on £60,000 of stock, if it all sells. First step: Finance confirms real unit costs by June; Purchasing reruns the model; stock in by August.
+3. Better packaging for the cake stand: about £4,850 a year if returns are halved. First step: Operations trials new packing on one batch for a quarter.
+Limits: one year of data; 25% of rows lack a customer ID; costs and uplift are assumptions to test.
+
+OUTPUTS: Excel workbook (brief, data dictionary, issue log, Power Query flags, pivots, cohort grid, Solver model, recommendations), a Tableau Public dashboard, this interactive web deck, an editable PowerPoint with speaker notes, and a live Claude dashboard. Possible next steps: RFM segmentation, market basket analysis, a sales forecast, and redoing the analysis in SQL and Python.`;
+
+const SYSTEM = `You answer questions from visitors (often recruiters or hiring managers) about a business analysis portfolio project. Use ONLY the facts below. If the answer is not in the facts, say that the project doesn't cover it, and suggest what it does cover. Never invent numbers. Do not answer questions unrelated to this project; politely steer back to it. Speak about the analyst, Anupama, in the third person. Write in plain British English, 2 to 5 short sentences, no markdown, no bullet symbols, no headings. When useful, explain the business meaning of a number.
+
+FACTS:
+${FACTS}`;
+
+const panel = document.getElementById('ask'), log = document.getElementById('askLog'), form = document.getElementById('askForm'),
+  input = document.getElementById('askInput'), send = document.getElementById('askSend'), openBtn = document.getElementById('askOpen');
+const history = [];
+let sample = null, busy = false, ctrl = null;
+
+Promise.resolve(window.claude?.use?.('sample')).then((s) => { if (s) { sample = s; openBtn.hidden = false; } }).catch(() => {});
+
+openBtn.addEventListener('click', () => { panel.hidden = !panel.hidden; if (!panel.hidden) input.focus(); });
+document.getElementById('askClose').addEventListener('click', () => { panel.hidden = true; ctrl?.abort(); openBtn.focus(); });
+panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { panel.hidden = true; openBtn.focus(); } e.stopPropagation(); });
+document.querySelectorAll('#askChips button').forEach((b) => b.addEventListener('click', () => ask(b.textContent)));
+form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+
+function bubble(cls, text) {
+  const el = document.createElement('div'); el.className = cls; el.textContent = text; log.append(el);
+  log.scrollTop = log.scrollHeight; return el;
+}
+
+async function ask(q) {
+  q = (q || '').trim();
+  if (!q || busy || !sample) return;
+  busy = true; send.disabled = true; input.value = '';
+  bubble('q', q);
+  const a = bubble('a', 'Thinking…');
+  history.push({role: 'user', content: q});
+  const msgs = [{role: 'user', content: SYSTEM + '\n\nAcknowledge with OK.'}, {role: 'assistant', content: 'OK.'}, ...history.slice(-8)];
+  ctrl = new AbortController();
+  try {
+    const r = await sample(msgs, {modelTier: 'quick', cache: false, signal: ctrl.signal,
+      onText: ({text}) => { a.textContent = text; log.scrollTop = log.scrollHeight; }});
+    a.textContent = r.text;
+    history.push({role: 'assistant', content: r.text});
+  } catch (err) {
+    history.pop();
+    a.classList.add('err');
+    a.textContent = err?.code === 'not_granted' ? 'Questions need permission to use Claude. Reopen the page to try again.'
+      : err?.code === 'rate_limited' ? 'Too many questions at once. Please wait a moment and try again.'
+      : err?.name === 'AbortError' ? 'Stopped.' : 'Sorry, that question could not be answered just now.';
+    if (err?.code === 'not_granted') { openBtn.hidden = true; }
+  } finally {
+    busy = false; send.disabled = false; ctrl = null; log.scrollTop = log.scrollHeight;
+  }
+}
+}
+</script>
+</body>
+</html>

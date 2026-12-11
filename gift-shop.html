@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#14283F" name="theme-color"/>
+<meta content="Christmas stock planning, repeat purchases and returns at a UK gift wholesaler." name="description"/>
+<title>Gift Shop Sales Story | Anupama Deshwal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="corporate.css" rel="stylesheet"/><link href="interactive.css" rel="stylesheet"/><link href="responsive.css" rel="stylesheet"/><link href="v17.css" rel="stylesheet"/><meta content="website" property="og:type"/><meta content="Gift Shop Sales Story | Anupama Deshwal" property="og:title"/><meta content="Christmas stock planning, repeat purchases and returns at a UK gift wholesaler." property="og:description"/><link href="final.css" rel="stylesheet"/></head>
+<body class="projects-refresh corporate-site"><a class="v17-skip" href="#main">Skip to content</a>
+<div aria-hidden="true" class="grain"></div>
+<header class="site-header projects-header">
+<div class="container header-flex">
+<a aria-label="Home" class="brand" href="index.html">
+<span class="brand-icon">AD<span>.</span></span>
+<span class="brand-name">ANUPAMA<br/>DESHWAL</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button">
+<span></span><span></span><span></span>
+</button>
+<nav aria-label="Main navigation" class="site-nav" id="site-nav">
+<a href="index.html">Home</a>
+<a aria-current="page" class="active" href="projects.html">Projects</a>
+<a href="experience.html">Experience &amp; Skills</a>
+<a href="creativity.html">Creativity</a></nav>
+<a aria-label="Send an email" class="header-contact" href="mailto:deshwal01work@gmail.com">Email me ↗</a>
+</div>
+</header>
+<main class="projects-main" id="main"><section class="container v17-back"><a class="card-link" href="projects.html">← All case studies</a></section><section class="container v17-block gift-body">
+<span class="kicker">BUSINESS ANALYSIS · EXCEL SOLVER · TABLEAU</span>
+<h1>Gift Shop Sales Story</h1>
+<p>How should a gift wholesaler spend £60,000 on Christmas stock? Shops buy ahead of the holidays. November was the strongest month at £1.45m, and September through November accounted for 37.5% of sales across the 12 complete months.</p>
+<div class="gift-links"><a href="gift-slides.html">Explore the slides →</a><a href="https://public.tableau.com/views/OnlineRetailSalesAnalysis_17969141139240/Dashboard?:language=en-US&amp;:sid=&amp;:redirect=auth&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">Open Tableau ↗</a><a href="https://claude.ai/artifact/4txgX45bvNzYvCiQyzsVLh" target="_blank" rel="noopener">Web presentation with Q&amp;A ↗</a><a href="https://claude.ai/artifact/NdwbEkcZwdqxjqTHY3nZps" target="_blank" rel="noopener">Live dashboard (Claude sign-in) ↗</a><a href="#watch">Watch the walkthrough ↓</a></div>
+<h2>What changed when I checked the full dataset</h2>
+<p>A 299-row sample pointed to May as the peak. It overrepresented repeat buyers. I checked all 541,909 invoice lines in the <a style="text-decoration:underline" href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail dataset</a> and found the November peak. This extends my <a style="text-decoration:underline" href="retail.html">UK Online Retail Analysis</a> into purchasing and customer decisions.</p>
+<p>I used Power Query to flag data issues and checked the counts in Excel. I kept sales with missing customer IDs in revenue but excluded them from repeat purchase analysis. December 2011 covered only nine days, so I excluded it from monthly trends.</p>
+<h2>Three decisions for the next season</h2>
+<div class="v17-grid">
+<article><span class="kicker">PURCHASING</span><h3>Order by August</h3><p>I used Excel Solver to split £60,000 across five bestsellers. The plan projects £53,700 in profit if every unit sells. Finance should confirm unit costs first because the model assumes costs of 50–65% of selling prices.</p></article>
+<article><span class="kicker">MARKETING</span><h3>Test a welcome email</h3><p>Only one in five new customers bought again the following month. Send a welcome email to half of January’s new customers and compare repeat purchases. A five percentage point lift could generate about £86,000 in additional annual revenue.</p></article>
+<article><span class="kicker">OPERATIONS</span><h3>Trial stronger packaging</h3><p>The Regency cake stand had a 5.6% return rate against 2.3% overall by value. Test new packaging on one batch for a quarter and track return reasons. The estimated opportunity is £4,900 in avoided returns per year.</p></article>
+<article><span class="kicker">MEASUREMENT</span><h3>Track each outcome separately</h3><p>Compare actual profit with the stock plan, measure extra sales against the email control group and subtract packaging costs from avoided returns. These estimates measure different outcomes and should stay separate.</p></article>
+</div>
+<details><summary>View the stock allocation for all five products</summary><a href="assets/gift-stock.png"><img src="assets/gift-stock.png" alt="Open the full-size stock plan" loading="lazy"/></a></details>
+<h2 id="watch" style="scroll-margin-top:100px">Project walkthrough · 8 min 30 sec</h2>
+<video class="gift-video" controls playsinline preload="none" poster="assets/gift-cover.png" src="assets/gift.mp4"></video>
+<div class="gift-links"><a download href="assets/Gift_Shop_Sales_Story.pptx">Download slides (.pptx)</a><a download href="assets/Data_Dictionary.xlsx">Download data dictionary (.xlsx)</a></div>
+</section></main>
+<footer class="site-footer projects-footer">
+<div class="container footer-flex">
+<div>
+<a class="footer-logo" href="index.html">AD<span>.</span></a>
+<small>CURIOUS THINKING. PRACTICAL IMPACT.</small>
+</div>
+<div class="footer-right">
+<span>© <span id="year">2026</span> ANUPAMA DESHWAL</span>
+<a href="index.html">BACK TO HOME ↗</a>
+</div>
+</div>
+</footer>
+<script src="portfolio-config.js"></script>
+<script src="script.js"></script>
+<script src="interactive.js"></script></body>
+</html>

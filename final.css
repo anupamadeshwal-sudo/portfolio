@@ -3,3 +3,13 @@ html{scroll-padding-top:100px} [id]{scroll-margin-top:90px}
 .publication-note{font-size:.9rem;line-height:1.6;color:#526477;margin-top:12px;max-width:65ch}
 button[data-filter-project],.order-button{min-height:44px}
 @media(max-width:600px){.publication-note{font-size:.95rem}.compare-buttons{min-width:0}.compare-buttons button{max-width:100%;overflow-wrap:anywhere}.hero-contacts>*{min-width:0;max-width:100%}}
+
+@media(min-width:1060px){.corporate-project-grid:has(#gift-shop){grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.gift-links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.gift-links a{background:#14283f;color:white!important;padding:12px 18px;border-radius:6px;font-weight:600}
+.gift-links a:hover,.gift-links a:focus-visible{background:#14625d}
+.gift-video{display:block;width:100%;max-width:900px;border-radius:8px;background:#14283f;aspect-ratio:16/9}
+.gift-body p{margin:10px 0}
+.gift-body details{margin-top:16px}
+.gift-body summary{cursor:pointer;font-weight:700;padding:12px 0}
+.gift-body details img{max-width:100%;height:auto}
